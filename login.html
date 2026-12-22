@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Register | Lumina Salon & Spa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{rose:{50:'#fff1f2',100:'#ffe4e6',200:'#fecdd3',300:'#fda4af',400:'#fb7185',500:'#f43f5e',600:'#e11d48',700:'#be123c',800:'#9f1239',900:'#881337'}}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-rose-50 text-gray-800 antialiased min-h-screen">
+  <header class="bg-white/90 backdrop-blur-md border-b border-rose-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-xl text-rose-800"><span class="text-2xl">✦</span> Lumina</a>
+        <a href="index.html" class="text-sm text-gray-600 hover:text-rose-700">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl border border-rose-100 shadow-lg p-8">
+      <div class="text-center mb-6">
+        <div class="text-3xl mb-2">✦</div>
+        <h1 class="text-2xl font-bold text-gray-900">Welcome to Lumina</h1>
+        <p class="text-sm text-gray-500 mt-1">Sign in or create an account to manage your bookings</p>
+      </div>
+
+      <!-- Status / messages -->
+      <div id="global-msg" class="hidden mb-4 text-sm rounded-lg px-3 py-2"></div>
+
+      <!-- Tabs -->
+      <div class="flex rounded-lg bg-rose-50 p-1 mb-6">
+        <button type="button" id="tab-signin" class="flex-1 py-2 text-sm font-semibold rounded-md bg-white text-rose-700 shadow-sm">Sign In</button>
+        <button type="button" id="tab-register" class="flex-1 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-rose-700">Register</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="form-signin" class="space-y-4" novalidate>
+        <div>
+          <label for="si-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input type="email" id="si-email" required autocomplete="email" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="si-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input type="password" id="si-password" required autocomplete="current-password" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="••••••••">
+        </div>
+        <div id="si-error" class="hidden text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2"></div>
+        <button type="submit" id="si-submit" class="w-full py-3 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 transition">Sign In</button>
+        <button type="button" id="btn-demo-login" class="w-full py-2.5 rounded-lg border border-rose-200 text-rose-700 text-sm font-medium hover:bg-rose-50 transition">
+          Try demo account (demo@lumina.salon)
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="space-y-4 hidden" novalidate>
+        <div>
+          <label for="reg-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input type="text" id="reg-name" required autocomplete="name" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Jane Doe">
+        </div>
+        <div>
+          <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input type="email" id="reg-email" required autocomplete="email" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="reg-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone (optional)</label>
+          <input type="tel" id="reg-phone" autocomplete="tel" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="+1 555 000 1234">
+        </div>
+        <div>
+          <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <input type="password" id="reg-password" required minlength="4" autocomplete="new-password" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="At least 4 characters">
+        </div>
+        <div>
+          <label for="reg-password2" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+          <input type="password" id="reg-password2" required minlength="4" autocomplete="new-password" class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:ring-2 focus:ring-rose-500 outline-none" placeholder="Repeat password">
+        </div>
+        <div id="reg-error" class="hidden text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2"></div>
+        <button type="submit" id="reg-submit" class="w-full py-3 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 transition">Create Account</button>
+      </form>
+
+      <p class="mt-6 text-xs text-center text-gray-400">
+        Demo auth only — accounts are stored in your browser.<br>
+        For Sign In to work across pages, use a local server (see README).
+      </p>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      function $(id) { return document.getElementById(id); }
+
+      function showMsg(text, type) {
+        var el = $("global-msg");
+        if (!el) return;
+        el.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700", "bg-amber-50", "text-amber-800");
+        if (type === "error") {
+          el.classList.add("bg-red-50", "text-red-700");
+        } else if (type === "success") {
+          el.classList.add("bg-green-50", "text-green-700");
+        } else {
+          el.classList.add("bg-amber-50", "text-amber-800");
+        }
+        el.textContent = text;
+      }
+
+      function getRedirect() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var r = params.get("redirect");
+          if (r && !/^https?:/i.test(r) && r.indexOf("..") === -1) return r;
+        } catch (e) {}
+        return "my-bookings.html";
+      }
+
+      function goAfterAuth(prefer) {
+        var target = prefer || getRedirect();
+        showMsg("Success! Redirecting…", "success");
+        setTimeout(function () {
+          window.location.href = target;
+        }, 600);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.Lumina) {
+          showMsg("App script failed to load. Make sure js/app.js is present next to this page.", "error");
+          return;
+        }
+
+        if (window.location.protocol === "file:") {
+          showMsg("You opened this via file:// — Sign In may not work across different pages. Run: python3 -m http.server 8080 in this folder, then open http://localhost:8080/login.html", "warn");
+        }
+
+        if (window.Lumina.isLoggedIn()) {
+          goAfterAuth(getRedirect());
+          return;
+        }
+
+        var tabSignin = $("tab-signin");
+        var tabRegister = $("tab-register");
+        var formSignin = $("form-signin");
+        var formRegister = $("form-register");
+
+        function showSignin() {
+          tabSignin.className = "flex-1 py-2 text-sm font-semibold rounded-md bg-white text-rose-700 shadow-sm";
+          tabRegister.className = "flex-1 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-rose-700";
+          formSignin.classList.remove("hidden");
+          formRegister.classList.add("hidden");
+          $("si-error").classList.add("hidden");
+        }
+
+        function showRegister() {
+          tabRegister.className = "flex-1 py-2 text-sm font-semibold rounded-md bg-white text-rose-700 shadow-sm";
+          tabSignin.className = "flex-1 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-rose-700";
+          formRegister.classList.remove("hidden");
+          formSignin.classList.add("hidden");
+          $("reg-error").classList.add("hidden");
+        }
+
+        tabSignin.addEventListener("click", showSignin);
+        tabRegister.addEventListener("click", showRegister);
+
+        // Sign in
+        formSignin.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = ($("si-email").value || "").trim();
+          var password = $("si-password").value || "";
+          var errEl = $("si-error");
+          errEl.classList.add("hidden");
+
+          if (!email || !password) {
+            errEl.textContent = "Please enter email and password.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          var btn = $("si-submit");
+          btn.disabled = true;
+          btn.textContent = "Signing in…";
+
+          try {
+            var result = window.Lumina.loginUser(email, password);
+            if (!result || !result.ok) {
+              errEl.textContent = (result && result.error) || "Sign in failed.";
+              errEl.classList.remove("hidden");
+              btn.disabled = false;
+              btn.textContent = "Sign In";
+              return;
+            }
+            window.Lumina.updateAuthUI();
+            goAfterAuth(getRedirect());
+          } catch (err) {
+            errEl.textContent = "Error: " + (err.message || err);
+            errEl.classList.remove("hidden");
+            btn.disabled = false;
+            btn.textContent = "Sign In";
+          }
+        });
+
+        // Demo login
+        $("btn-demo-login").addEventListener("click", function () {
+          $("si-email").value = "demo@lumina.salon";
+          $("si-password").value = "demo1234";
+          formSignin.requestSubmit ? formSignin.requestSubmit() : formSignin.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        });
+
+        // Register
+        formRegister.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = ($("reg-name").value || "").trim();
+          var email = ($("reg-email").value || "").trim();
+          var phone = ($("reg-phone").value || "").trim();
+          var password = $("reg-password").value || "";
+          var password2 = $("reg-password2").value || "";
+          var errEl = $("reg-error");
+          errEl.classList.add("hidden");
+
+          if (password !== password2) {
+            errEl.textContent = "Passwords do not match.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+
+          var btn = $("reg-submit");
+          btn.disabled = true;
+          btn.textContent = "Creating account…";
+
+          try {
+            var result = window.Lumina.registerUser(name, email, phone, password);
+            if (!result || !result.ok) {
+              errEl.textContent = (result && result.error) || "Registration failed.";
+              errEl.classList.remove("hidden");
+              btn.disabled = false;
+              btn.textContent = "Create Account";
+              return;
+            }
+            window.Lumina.updateAuthUI();
+            goAfterAuth("book.html");
+          } catch (err) {
+            errEl.textContent = "Error: " + (err.message || err);
+            errEl.classList.remove("hidden");
+            btn.disabled = false;
+            btn.textContent = "Create Account";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

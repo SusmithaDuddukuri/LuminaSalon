@@ -1,0 +1,29 @@
+﻿# Add salon daily reconciliation
+
+## Purpose
+
+Summarizes daily payments, refunds and recorded revenue.
+
+## Module
+
+```javascript id="ls40doc"
+import {
+    createRecord,
+    searchRecords,
+    summarizeRecords
+} from "./salon-daily-reconciliation.js";
+```
+
+## Included operations
+
+- Validate input records.
+- Create normalized records with timestamps.
+- Search records using selected fields.
+- Generate record summaries.
+- Export records as JSON.
+
+## Integration status
+
+This is a standalone extension foundation. It does not include
+application UI wiring, authentication, database persistence or
+integration with existing LuminaSalon workflows.
